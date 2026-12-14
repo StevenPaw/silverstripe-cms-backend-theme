@@ -28,9 +28,9 @@
 
     // Prevent Silverstripe's panel system from adding its native 'collapsed' class to #cms-menu
     // or to the menu list inside it. Silverstripe calls togglePanel(false) when loading the page
-    // editor, which would conflict with our custom-collapsed mechanism. grouped-menu.js mirrors
-    // the class onto ul.cms-menu__list from its ontoggle handler, where core rules such as
-    // `.collapsed .opened .menu__icon { left: 19px }` would then pull the chevron to the left.
+    // editor, which would conflict with our custom-collapsed mechanism. On the list the class
+    // would additionally let core rules such as `.collapsed .opened .menu__icon { left: 19px }`
+    // pull the chevron of an open group to the left.
     const menuEl = document.querySelector(MENU_SELECTOR);
     if (menuEl) {
       // Observing the whole subtree keeps this working when the CMS replaces the menu

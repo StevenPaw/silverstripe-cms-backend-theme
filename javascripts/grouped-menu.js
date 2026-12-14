@@ -43,20 +43,18 @@ jQuery.entwine('ss', ($) => {
 
   $('.cms-menu__list').entwine({
     fromContainingPanel: {
-      ontoggle: function(e){
-        this.toggleClass('collapsed', $(e.target).hasClass('collapsed'));
+      ontoggle: function(){
+        // Deliberately neither mirrors 'collapsed' nor touches 'opened'. The theme collapses
+        // the menu itself via 'custom-collapsed' (see menu-state.js) and keeps the native
+        // class off the menu, while Silverstripe calls togglePanel() after every ajax request
+        // -- togglePanel(false) whenever a site tree is present. Dropping 'opened' here would
+        // therefore reset an open group on every click in the site tree: the chevron would
+        // rotate back while the submenu stays visible, since removeClass('opened') leaves the
+        // inline `display: block` set by open() in place.
 
         // Trigger synthetic resize event. Avoid native window.resize event
         // since it causes other behaviour which should be reserved for actual window dimension changes.
         $('.cms-container').trigger('windowresize');
-
-        //If panel is closing
-        if (this.hasClass('collapsed')) this.find('li.children.opened').removeClass('opened');
-
-        //If panel is opening
-        if(!this.hasClass('collapsed')) {
-          $('.toggle-children.opened').closest('li').addClass('opened');
-        }
       }
     },
   });
