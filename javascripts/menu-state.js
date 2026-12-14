@@ -4,6 +4,7 @@
 (function($) {
   const STORAGE_KEY = 'custom-cms-menu-state';
   const MENU_SELECTOR = '#cms-menu';
+  const LIST_SELECTOR = '.cms-menu__list';
   const BUTTON_SELECTOR = '.cms-panel-toggle__button';
   const COLLAPSED_CLASS = 'custom-collapsed';
   
@@ -25,18 +26,28 @@
     // Hand off from the pre-collapsed CSS class (set inline in <head>) to our JS-driven class
     document.documentElement.classList.remove('cms-pre-collapsed');
 
-    // Prevent Silverstripe's panel system from adding its native 'collapsed' class to #cms-menu.
-    // Silverstripe calls togglePanel(false) when loading the page editor, which would conflict
-    // with our custom-collapsed mechanism.
+    // Prevent Silverstripe's panel system from adding its native 'collapsed' class to #cms-menu
+    // or to the menu list inside it. Silverstripe calls togglePanel(false) when loading the page
+    // editor, which would conflict with our custom-collapsed mechanism. grouped-menu.js mirrors
+    // the class onto ul.cms-menu__list from its ontoggle handler, where core rules such as
+    // `.collapsed .opened .menu__icon { left: 19px }` would then pull the chevron to the left.
     const menuEl = document.querySelector(MENU_SELECTOR);
     if (menuEl) {
+      // Observing the whole subtree keeps this working when the CMS replaces the menu
+      // markup on a pjax navigation, without having to re-attach the observer.
       new MutationObserver(function(mutations) {
         mutations.forEach(function(mutation) {
-          if (mutation.target.classList.contains('collapsed')) {
-            mutation.target.classList.remove('collapsed');
+          const target = mutation.target;
+          if (target !== menuEl && !target.matches(LIST_SELECTOR)) return;
+          if (target.classList.contains('collapsed')) {
+            target.classList.remove('collapsed');
           }
         });
-      }).observe(menuEl, { attributes: true, attributeFilter: ['class'] });
+      }).observe(menuEl, { attributes: true, attributeFilter: ['class'], subtree: true });
+
+      menuEl.querySelectorAll(LIST_SELECTOR).forEach(function(listEl) {
+        listEl.classList.remove('collapsed');
+      });
     }
   });
   

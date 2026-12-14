@@ -52,8 +52,10 @@ $branded-menu__toggle-size: 11px;
       &--children {
         &.opened {
           .menu__icon--chevron {
+            // Rotating the "right-open" glyph instead of swapping in "down-open"
+            // gives the same result, but animated. See _menu-icon.scss.
             &::before {
-              content: "0";
+              transform: rotate(90deg);
             }
           }
         }

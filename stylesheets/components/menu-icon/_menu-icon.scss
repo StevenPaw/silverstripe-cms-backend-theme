@@ -4,6 +4,8 @@
 |--------------------------------------------------------------------------
 */
 
+$menu-icon-chevron-transition-duration: 0.2s;
+
 .cms {
   .menu__icon {
     color: currentColor;
@@ -30,8 +32,16 @@
       right: 1rem;
       left: auto;
 
+      // Always the "right-open" glyph; the opened state rotates it down rather than
+      // swapping in "down-open", so the change can be animated. See _branded-menu.scss.
       &::before {
         content: "U";
+        transform: rotate(0deg);
+        transition: transform $menu-icon-chevron-transition-duration ease;
+
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
       }
     }
 

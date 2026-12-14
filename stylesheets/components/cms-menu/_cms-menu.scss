@@ -31,6 +31,13 @@ $cms-menu-width: 18.4rem;
     left: 2rem;
   }
 
+  // Keep the chevron on the right even if the native 'collapsed' class ends up on the list,
+  // which would otherwise let core's `.collapsed .opened .menu__icon { left: 19px }` win over
+  // the lower-specificity `.menu__icon--chevron` rule in _menu-icon.scss.
+  .cms-menu__list li.opened .menu__icon--chevron {
+    left: auto;
+  }
+
   .cms-menu__list .branded-menu__list-item.opened .branded-menu--child a {
     padding-left: 2.5rem;
   }
