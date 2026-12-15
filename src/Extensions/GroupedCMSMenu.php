@@ -116,7 +116,7 @@ class GroupedCmsMenu extends Extension
                     'Code'        => DBField::create_field('Text', $code),
                     'Link'        => $children->First()->Link,
                     'Icon'        => $icon,
-                    'LinkingMode' => $active ? 'current' : '',
+                    'LinkingMode' => $active ? 'current' : 'link',
                     'Children'    => $config->get('menu_groups_alphabetical_sorting') ? $children->sort('Title') : $children->sort('SortOrder'),
                 ]));
             } else {

@@ -2,7 +2,7 @@
   <% if $BrandedMainMenu %>
     <% loop $BrandedMainMenu %>
       <li
-        class="branded-menu__list-item {$LinkingMode} {$FirstLast}<% if $Children %> branded-menu__list-item--children children <% end_if %><% if $LinkingMode == 'link' %><% else %>opened<% end_if %>"
+        class="branded-menu__list-item {$LinkingMode} {$FirstLast}<% if $Children %> branded-menu__list-item--children children <% end_if %><% if $LinkingMode == 'current' || $LinkingMode == 'section' %> opened<% end_if %>"
         id="Menu-{$Code}" title="{$Title.ATT}"
       >
         <a href="{$Link}" {$AttributesHTML}>
